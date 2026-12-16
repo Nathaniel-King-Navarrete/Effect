@@ -1,0 +1,25 @@
+# Day One
+
+### Learning Path
+[Learning Path Doc](https://effect.website/docs/v4/getting-started/the-effect-type)
+
+### The Effect Type
+```typescript
+type Effect<Success, Error, Requirements> = (
+    context: Context<Requirements>,    
+) => Error | Success
+```
+
+Effects are immutable, model interactions, and execution happens at a single entry point.
+
+Success: Represents the type of value that an effect can succeed with when executed. If this type parameter is `void`, it means the effect produces no useful information, while if it is `never`, it means the effect runs forever (or until failure).
+
+Error: Represents the expected errors that can occur when executing an effect. If this type parameter is `never`, it means the effect cannot fail, because there are no values of type `never`.
+
+Requirements: Represents the contextual data required by the effect to be executed. This data is stored in a collection named `Context`. If this type parameter is `never`, it means the effect has no requirements and the `Context` collection is empty.
+
+### Creating Effects
+Effec introduces dedicated constructors for creating effects that represent both success and failure: `Effect.succeed` and `Effect.fail`. The constructors uses the type system to track errors.
+
+## Day One Closing Thoughts
+Left off on [succeed](https://effect.website/docs/v4/getting-started/creating-effects#succeed). I really like the idea of passing errors as types.
