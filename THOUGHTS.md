@@ -19,7 +19,14 @@ Error: Represents the expected errors that can occur when executing an effect. I
 Requirements: Represents the contextual data required by the effect to be executed. This data is stored in a collection named `Context`. If this type parameter is `never`, it means the effect has no requirements and the `Context` collection is empty.
 
 ### Creating Effects
-Effec introduces dedicated constructors for creating effects that represent both success and failure: `Effect.succeed` and `Effect.fail`. The constructors uses the type system to track errors.
+Effect introduces dedicated constructors for creating effects that represent both success and failure: `Effect.succeed` and `Effect.fail`. The constructors uses the type system to track errors.
 
 ## Day One Closing Thoughts
 Left off on [succeed](https://effect.website/docs/v4/getting-started/creating-effects#succeed). I really like the idea of passing errors as types.
+
+# Day Two
+## Day Two Review
+A = Success, E = Error, R = Requirements. Types are lost at runtime.
+
+### [fail](https://effect.website/docs/v4/getting-started/creating-effects#fail)
+Use this function to explicitly signal an error in an `Effect`. The error will keep propagating unless it is handled. You can handle the error with functions like `Effect.catch` or `Effect.catchTag`.
