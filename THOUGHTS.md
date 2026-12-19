@@ -30,3 +30,6 @@ A = Success, E = Error, R = Requirements. Types are lost at runtime.
 
 ### [fail](https://effect.website/docs/v4/getting-started/creating-effects#fail)
 Use this function to explicitly signal an error in an `Effect`. The error will keep propagating unless it is handled. You can handle the error with functions like `Effect.catch` or `Effect.catchTag`.
+
+## Day Two Closing Thoughts
+Left off on [Modeling Synchronous Effects](https://effect.website/docs/v4/getting-started/creating-effects#modeling-synchronous-effects). I really like how 'clean' the code is looking. Knowing how things are going to fail, and not having to worry about things being undefined seems very cool.
