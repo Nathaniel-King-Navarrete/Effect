@@ -33,3 +33,16 @@ Use this function to explicitly signal an error in an `Effect`. The error will k
 
 ## Day Two Closing Thoughts
 Left off on [Modeling Synchronous Effects](https://effect.website/docs/v4/getting-started/creating-effects#modeling-synchronous-effects). I really like how 'clean' the code is looking. Knowing how things are going to fail, and not having to worry about things being undefined seems very cool.
+
+# Day Three
+## Day Three Review
+The documentaion started showing real examples of Error Tracking. Using a divide function as an example. From the definition I can see that on a success it will return a number, and on error it will return an Error.
+
+### [sync](https://effect.website/docs/v4/getting-started/creating-effects#sync)
+Creates an `Effect` that represents a synchronous side-effectful computation. The side effect of logging to the console within `program` won't occur until the effect is explicity run. This allows you to define side effects at one point in your code and control when they are activated, improving manageability and predictability of side effects in larger applications.
+
+### try
+Creates an `Effect` that represents a synchronous computation that might fail. This constructor is designed to handle operations that could throw exceptions by capturing those exceptions and transforming them into manageable errors.
+
+### Customizing Error Handling
+You can catch error thrown by functions, and then write custom error messages.
